@@ -2,11 +2,11 @@
 
 A Home Assistant custom integration exposing native Matter **Level Control** commands.
 
-Its primary purpose is smooth, native control of continuously adjustable Matter devices — most notably **light brightness / dimming**. Matter Level Control is the cluster behind level-based operations such as moving a level up or down, stepping it, moving to a specific level, and stopping movement.
+Its primary purpose is smooth, native control of continuously adjustable Matter devices — most notably **light brightness / dimming**. Matter Level Control is the cluster behind level-based operations and is used by some Matter devices to expose controllable values beyond ordinary light brightness.
 
-If you are looking for **Matter light brightness control**, **smooth hold-to-dim**, **Matter dimming**, **continuous brightness adjustment**, or other Matter devices that expose a controllable level (for example a device using Level Control for speed), this integration provides access to Matter's native `Move` and `Stop` commands from Home Assistant automations.
+If you are looking for **Matter light brightness control**, **smooth hold-to-dim**, **Matter dimming**, **continuous brightness adjustment**, or other Matter devices that expose a controllable level, this integration provides a direct native Level Control interface.
 
-> **Current implementation:** entity targeting is currently limited to Home Assistant Matter `light` entities. The underlying Matter Level Control cluster is not inherently lighting-specific, so support for other Matter entity types may be added where devices expose the cluster appropriately.
+> **Current implementation:** entity targeting is currently limited to Home Assistant Matter `light` entities. The underlying Matter Level Control cluster is not inherently lighting-specific, so support for additional entity types may be added in the future.
 
 ## Why this integration exists
 
@@ -14,9 +14,9 @@ Home Assistant's normal `light.turn_on` brightness control works well when setti
 
 **press and hold → smoothly increase/decrease brightness → release → stop immediately**
 
-One way to implement this in Home Assistant is to repeatedly send slightly different brightness values. In practice that can produce visible stepping, overlapping transitions and unnecessary command traffic.
+One way to implement this in Home Assistant is to repeatedly send slightly different brightness values. In practice that can produce visible stepping, overlapping transitions and unnecessary communication through Home Assistant.
 
-Matter already has commands specifically designed for continuous level changes. A single `Move` command tells the Matter device itself to start changing its level. A subsequent `Stop` command stops it at its current level.
+Matter already has commands specifically designed for continuous level changes. A single `Move` command tells the Matter device itself to start changing its level. A subsequent `Stop` command stops movement at the current level.
 
 This integration exposes those native commands to Home Assistant.
 
@@ -28,7 +28,7 @@ The Matter Level Control cluster is a generic level-control mechanism. Depending
 - another continuously adjustable actuator level
 - speed on a device that implements speed through Level Control
 
-Many device classes have their own dedicated Matter clusters — for example, fans can use Matter Fan Control — so the presence of an adjustable value does **not** automatically mean that a device supports Level Control.
+Many device classes have their own dedicated Matter clusters — for example, fans can use Matter Fan Control — so the presence of an adjustable value does **not** automatically mean that a device implements the Level Control cluster.
 
 The device must actually expose the Matter Level Control cluster and implement the required commands.
 
@@ -51,9 +51,9 @@ The device must actually expose the Matter Level Control cluster and implement t
 
 ## Installation
 
-### HACS
+### Marketplace
 
-1. Install **Matter Level Control** through HACS. Until the integration is included in the default HACS catalogue, add this repository as a custom repository with category **Integration** first.
+1. Install **Matter Level Control** through the Home Assistant Marketplace. Until the integration is included in the default Marketplace catalogue, add this repository as a custom repository with category **Integration** first.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & services → Add Integration**.
 4. Search for **Matter Level Control** and add it.
@@ -105,7 +105,7 @@ A typical wall-switch automation sends `matter_level.move` when a button is held
 
 A conventional Home Assistant hold-to-dim automation often repeatedly calls `light.turn_on` with a slightly different brightness. Each call sets another absolute level and may start another transition.
 
-Matter's `Move` command instead tells the device itself to continuously change its level. The device continues moving without further commands until a `Stop` command is received (or a limit is reached). This generally provides much smoother control and requires only two commands for an entire button hold.
+Matter's `Move` command instead tells the device itself to continuously change its level. The device continues moving without further commands until a `Stop` command is received (or a limit is reached). This enables smoother behaviour and keeps the actual level-changing work local to the Matter device.
 
 ## Status
 
