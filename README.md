@@ -49,15 +49,34 @@ The device must actually expose the Matter Level Control cluster and implement t
 - The Matter endpoint must expose the Level Control cluster
 - The device must support the required Level Control `Move` and `Stop` commands
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-### Marketplace
+### Marketplace (Home Assistant 2026.11 and later)
 
-1. Install **Matter Level Control** through the Home Assistant Marketplace. Until the integration is included in the default Marketplace catalogue, add this repository as a custom repository with category **Integration** first.
-2. Restart Home Assistant.
-3. Go to **Settings → Devices & services → Add Integration**.
-4. Search for **Matter Level Control** and add it.
-5. `matter_level.move` and `matter_level.stop` will then be available under **Developer Tools → Actions** and in automations.
+1. Navigate to **Settings → Marketplace**.
+2. Select **Add from link**.
+3. Enter `https://github.com/yasapl/ha-matter-level-control`.
+4. Connect your GitHub account if prompted and select **Add**.
+5. Open **Matter Level Control** and select **Install**.
+6. Complete the integration setup when prompted.
+
+If the setup dialog is dismissed, add the integration through **Settings → Devices & services → Add integration**. Restart Home Assistant if requested.
+
+### HACS (Home Assistant 2026.10 and earlier)
+
+1. Add this repository to HACS as a custom repository of type **Integration**.
+2. Download **Matter Level Control**.
+3. Restart Home Assistant.
+4. Navigate to **Settings → Devices & services → Add integration**.
+5. Search for **Matter Level Control** and add it.
+
+<!-- ha-marketplace:exclude-end -->
+
+### After installation
+
+The `matter_level.move` and `matter_level.stop` actions are available under **Developer Tools → Actions** and in automations.
 
 No `configuration.yaml` entry is required for new installations. Existing YAML installations using `matter_level:` remain supported for backwards compatibility.
 
