@@ -103,7 +103,6 @@ Matter details:
 - Level Control cluster ID: **8 / 0x0008**
 - Network type: Thread
 - Device type reported by HA: Routing end device
-- Thread network: `NEST-PAN-890D`
 
 The node/endpoint values above are test values only. The integration must not hard-code them.
 
