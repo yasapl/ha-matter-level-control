@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IKEA RODRET E2201",
+        "description": "Set up an IKEA RODRET paired with Zigbee2MQTT. Select the Matter light this remote will control.",
+        "data": {
+          "topic": "Zigbee2MQTT device topic",
+          "light": "Matter light"
+        },
+        "data_description": {
+          "topic": "Enter the topic of the remote, for example zigbee2mqtt/Kitchen RODRET."
+        }
+      }
+    },
+    "error": {
+      "invalid_topic": "Enter a complete MQTT device topic without wildcards."
+    },
+    "abort": {
+      "already_configured": "This MQTT topic is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RODRET controls",
+        "data": {
+          "light": "Matter light",
+          "off_override": "Scene or script for an OFF tap",
+          "rate": "Dimming rate",
+          "max_hold": "Maximum hold time in seconds"
+        },
+        "data_description": {
+          "off_override": "Clear this field to use the normal light-off action.",
+          "rate": "Matter brightness units per second.",
+          "max_hold": "Sends Stop if the release event is missed."
+        }
+      }
+    }
+  }
+}
